@@ -16,3 +16,40 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" dist/* --title "Detect & Download $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+  check-installer:
+    needs: release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install like a user does
+        shell: powershell
+        run: |
+          & ./scripts/install.ps1
+          Start-Sleep 12
+          $dir = "$env:LOCALAPPDATA\Programs\DetectAndDownload"
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Detect & Download.lnk")) { throw 'no Start menu entry' }
+          if (-not (Get-Process DetectAndDownload)) { throw 'the app is not running' }
+          (Get-ItemProperty 'HKCU:\Software\Classes\detect-download\shell\open\command').'(default)'
+          & "$dir\dnd.exe" version
+          & "$dir\dnd.exe" list
+          if ($LASTEXITCODE) { throw 'the app does not answer' }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $i.Save("$pwd\screen.png")
+      - name: Start through the extension's link, quit and uninstall
+        shell: powershell
+        run: |
+          $dnd = "$env:LOCALAPPDATA\Programs\DetectAndDownload\dnd.exe"
+          & $dnd quit; Start-Sleep 3
+          if (Get-Process DetectAndDownload -ErrorAction SilentlyContinue) { throw 'quit did not stop the app' }
+          Start-Process 'detect-download:start'; Start-Sleep 5
+          if (-not (Get-Process DetectAndDownload)) { throw 'the link did not start the app' }
+          & $dnd uninstall
+          if (Test-Path 'HKCU:\Software\Classes\detect-download') { throw 'the link is still registered' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-screen
+          path: screen.png
