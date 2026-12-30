@@ -173,7 +173,7 @@ scripts/smoke.sh          # start the real program and download with it
 scripts/build.sh 1.0.0    # all release files in dist/
 ```
 
-To publish a release, push a tag. GitHub builds and uploads the files.
+To publish a release, push a tag, or make one on the Releases page. GitHub builds and uploads the files.
 
 ```sh
 git tag v1.0.0

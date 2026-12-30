@@ -13,7 +13,11 @@ jobs:
         with:
           go-version-file: go.mod
       - run: scripts/build.sh "${GITHUB_REF_NAME#v}"
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "Detect & Download $GITHUB_REF_NAME" --generate-notes
+      # The release exists already when somebody made the tag on the Releases page.
+      - run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --title "Detect & Download $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
         env:
           GH_TOKEN: ${{ github.token }}
   check-installer:
