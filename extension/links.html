@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>All links</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="ui.css">
+<style>body{max-width:860px;margin:0 auto;padding:28px 20px 90px}h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.bar input{flex:1;min-width:180px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--raise)}
+.row{display:grid;grid-template-columns:20px 54px minmax(0,1fr);gap:10px;padding:7px 10px;border-radius:10px;align-items:center}.row:hover{background:var(--raise)}
+.row b,.row span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.type{font-weight:600;font-size:12px;color:var(--aqua)}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:14px 20px;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:center}.foot .btn{padding:9px 20px}</style></head>
+<body><h1>All links</h1><div class="soft" id="from"></div><div class="bar"><input id="q" type="search" placeholder="Filter, for example .pdf" aria-label="Filter"><button class="btn" id="files">Files only</button><button class="btn" id="all">Select shown</button><button class="btn" id="none">Select none</button></div>
+<div id="list"></div><div class="foot"><span id="n" class="soft" role="status"></span><button class="btn main" id="go">Download selected</button></div>
+<script type="module" src="links.js"></script></body></html>

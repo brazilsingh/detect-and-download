@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Detect & Download",
+  "version": "1.0.0",
+  "description": "Finds videos and files while you browse and downloads them with the Detect & Download app. By Brazil Singh.",
+  "homepage_url": "https://github.com/brazilsingh/detect-and-download",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjjmXRg4zGDTaOMTOah2krcQ7urdDTk1gu/usLPs8Q9Sr+bkv5OTtVKbEWfOzW9pPHgXmUh6Dh2ETz7gmqSPFrCoo6J10ksf9ZkQtLm88Q+pSbkTpcroUvi4+upJKDzszfHaRAcpl3HQBs5vIgOiouBoiE1AamxSqXGMwtxLHhWqUi9ecvkn/5LYm5QqHpe8zdvZCi8lKtQjIydY+xVftR/cktI7gbSjD1xf2Lfb5tLF6UFxwvMwwJfcAmEZ/7/HyIO9DbsJBZQJzEowOL2Wnkr8pjoIBX/fMPf//yuSiD8aIOZB7wV5cJk839MLafw8+eSxNBsP/secfbnAz/r170QIDAQAB",
+  "minimum_chrome_version": "123",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "webRequest",
+    "webNavigation",
+    "downloads",
+    "storage",
+    "contextMenus",
+    "cookies",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+D"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detect & Download</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><img src="img/logo.svg" alt="" width="38" height="38"><b>Detect &amp;<br>Download</b></div>
+    <nav id="nav" aria-label="Filter downloads"></nav>
+    <button id="author" class="author" type="button"></button>
+  </aside>
+  <main>
+    <header id="hero">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="speed"><span id="speed">0</span><small id="unit">KB/s</small><p id="summary" aria-live="polite"></p></div>
+      <div class="actions" id="actions"></div>
+    </header>
+    <div id="banner"></div>
+    <div class="bar">
+      <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search downloads" aria-label="Search downloads"></label>
+      <div id="tools" class="tools"></div>
+    </div>
+    <section id="list" aria-label="Downloads"></section>
+  </main>
+  <aside id="detail" aria-label="Details" hidden></aside>
+</div>
+<div id="drop" aria-hidden="true"><div><svg><use href="#i-link"/></svg><b>Drop the link to download it</b></div></div>
+<div id="toasts" role="status"></div>
+<canvas id="burst" aria-hidden="true"></canvas>
+</body>
+</html>
